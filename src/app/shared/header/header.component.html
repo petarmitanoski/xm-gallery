@@ -1,0 +1,26 @@
+<mat-toolbar class="header" role="banner" data-test-id="header-toolbar">
+  <div class="header__content">
+    <nav class="header__content-nav"
+         role="navigation"
+         aria-label="Main navigation"
+         data-test-id="header-nav">
+      <a
+        mat-button
+        disableRipple
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        data-test-id="link-photos">
+        Photos
+      </a>
+      <a
+        mat-button
+        disableRipple
+        routerLink="/favorites"
+        routerLinkActive="active"
+        data-test-id="link-favorites">
+        Favorites
+      </a>
+    </nav>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,33 @@
+@if (photo) {
+  <div class="photo-details" role="main" aria-label="Photo details">
+    <div class="photo-details__header">
+      <button mat-raised-button (click)="goBack()" class="photo-details__back-btn">
+        <mat-icon>arrow_back</mat-icon>
+        Back
+      </button>
+
+      <button
+        mat-raised-button
+        class="photo-details__favorite-btn"
+        [color]="isFavorite() ? 'warn' : 'primary'"
+        (click)="toggleFavorite()"
+        [attr.aria-label]="isFavorite() ? 'Remove from Favorites' : 'Add to Favorites'">
+        <mat-icon>{{ isFavorite() ? 'favorite' : 'favorite_border' }}</mat-icon>
+        {{ isFavorite() ? 'Remove from Favorites' : 'Add to Favorites' }}
+      </button>
+    </div>
+
+    <mat-card class="photo-details__card">
+      <img
+        [src]="photo.downloadUrl"
+        [alt]="'Photo ' + photo.id"
+        class="photo-details__card-img"/>
+    </mat-card>
+  </div>
+} @else {
+  <div class="photo-details-empty">
+    <mat-icon class="photo-details-empty__empty-icon">camera_alt</mat-icon>    
+    <h1>No photo found</h1>
+    <p>The requested photo was not found</p>
+  </div>
+}

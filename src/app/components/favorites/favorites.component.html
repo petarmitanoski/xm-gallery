@@ -1,0 +1,23 @@
+@if (favorites().length > 0) {
+  <div class="favorites-container" role="main" aria-label="Favorite photos">
+    <div class="favorites-container__grid">
+      @for (photo of favorites(); track photo.id) {
+        <app-photo-card
+          [photo]="photo"
+          [isFavorite]="true"
+          [showFavoriteButton]="false"
+          role="gridcell"
+          tabindex="0"
+          (click)="onPhotoClick(photo)"
+          (keydown.enter)="onPhotoClick(photo)">
+        </app-photo-card>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="favorites-empty">
+    <mat-icon class="favorites-empty__icon">camera_alt</mat-icon>  
+    <h1>No favorites yet</h1>
+    <p>Start adding photos to your favorites from the Photos page!</p>
+  </div>
+}

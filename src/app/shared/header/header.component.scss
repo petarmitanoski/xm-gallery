@@ -1,0 +1,30 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  &__content-nav {
+    display: flex;
+    gap: 0.5rem;
+  
+    a {
+      font-size: 1rem;
+      transition: all 0.1s ease;
+  
+      &.active {
+        background-color: #e5e5e5;
+      }
+    }
+  }
+}

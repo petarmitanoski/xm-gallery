@@ -1,0 +1,25 @@
+<mat-card class="photo-card">
+  <div class="photo-card__container">
+    <img
+      [src]="photo().thumbnailUrl"
+      [alt]="'Photo ' + photo().id"
+      class="photo-card__image"
+      loading="lazy"
+      role="img"/>
+
+    @if (showFavoriteButton()) {
+      <div class="photo-card__overlay">
+        <button
+          mat-mini-fab
+          disableRipple
+          type="button"
+          tabindex="0"
+          class="photo-card__favorite-btn"
+          [attr.aria-label]="isFavorite() ? 'Remove from favorites' : 'Add to favorites'">
+          <mat-icon>{{ isFavorite() ? 'favorite' : 'favorite_border' }}</mat-icon>
+        </button>
+      </div>
+    }
+
+  </div>
+</mat-card>

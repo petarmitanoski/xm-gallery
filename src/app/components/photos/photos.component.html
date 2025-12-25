@@ -1,0 +1,26 @@
+<div class="photos-container" role="main" aria-label="Photo gallery">
+  <div class="photos-container__grid">
+    @for (photo of photos(); track photo.id) {
+      <app-photo-card
+        [photo]="photo"
+        [isFavorite]="isFavorite(photo.id)"
+        (click)="onFavoriteClick(photo)"
+        role="gridcell"
+        tabindex="-1">
+      </app-photo-card>
+    }
+  </div>
+
+  <div
+    appInfiniteScroll
+    (intersect)="loadMore()"
+    class="sentinel">
+  </div>
+
+  @if (loading()) {
+    <div class="photos-container__loading" aria-live="polite" role="status">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="photos-container__loading-text">Loading more photos...</p>
+    </div>
+  }
+</div>
